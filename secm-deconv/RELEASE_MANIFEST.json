@@ -1,0 +1,400 @@
+{
+  "version": "0.11.3",
+  "revision": "joint-workflow-2-perf1",
+  "date": "2026-11-27",
+  "workflow": [
+    "extract",
+    "train-reference",
+    "transform",
+    "infer",
+    "separate"
+  ],
+  "tests": 115,
+  "failures": 0,
+  "CLI_smoke": {
+    "status": "PASS",
+    "commands": 8,
+    "model_revision": "joint-workflow-2-perf1",
+    "synthetic_true_maternal_fraction": 0.4,
+    "estimated_maternal_fraction": 0.4007118831025863,
+    "reconstructed_fragments": 400,
+    "real_data_validation": false
+  },
+  "previous_release_compatibility": {
+    "previous_reference_reused": true,
+    "previous_transform_bundle_reused": true,
+    "prediction_categories_equal": true,
+    "posterior_and_fragment_weights_bitwise_equal": true
+  },
+  "statistical_settings_changed": false,
+  "EM_or_variational_inference": false,
+  "tree_backends": [
+    "auto (verified native or Python fallback)",
+    "native",
+    "python"
+  ],
+  "reconstruction_parallelism": "independent sample processes with verified sample completion/resume",
+  "inference_parallelism": "complete encoder tasks; full residual cohorts and ordered parent reduction",
+  "previous_joint_reference_and_transform_reusable": true,
+  "benchmark_scope": "synthetic workloads on one 12-logical-CPU machine; not a real-data or universal speed guarantee",
+  "execution_benchmark": {
+    "kind": "synthetic execution benchmark; not real-data performance",
+    "python": "3.14.7",
+    "logical_cpus": 12,
+    "tree": {
+      "fragments": 80000,
+      "trees": 100,
+      "seconds": {
+        "python": [
+          2.735803599935025,
+          2.726210300344974,
+          2.7948524998500943
+        ],
+        "native": [
+          1.2530808001756668,
+          1.2525972002185881,
+          1.2890983000397682
+        ]
+      },
+      "speedup": 2.1832619249704397,
+      "predictions_bitwise_equal": true,
+      "score_categories_equal": true
+    },
+    "reconstruction": {
+      "samples": 4,
+      "fragments_per_sample": 12000,
+      "TE_families": 6,
+      "seconds": {
+        "baseline": 14.580266600009054,
+        "parallel": 8.805863900110126
+      },
+      "speedup": 1.6557451676974833,
+      "tables_identical": 92,
+      "weighted_BED_identical": true,
+      "baseline": "previous full release serial"
+    }
+  },
+  "scheduler_benchmark": {
+    "serial": 8.008768600411713,
+    "parallel": 4.9065192001871765,
+    "kind": "synthetic score-count workload, not real data",
+    "samples": 8,
+    "components": 2,
+    "categories": 64,
+    "reference_draws": 128,
+    "grid_points": 2001,
+    "speedup": 1.6322709182726096,
+    "posterior_and_allocations_bitwise_equal": true
+  },
+  "real_data_biological_accuracy_validated": false,
+  "files": [
+    {
+      "path": "CHANGELOG.md",
+      "sha256": "61e81a8ec9dfc267d263861aa9f18555ffbe2856a9dbc7a1cca4ef8f20094314"
+    },
+    {
+      "path": "docs/performance_v0113.md",
+      "sha256": "09a4582ace5641743ea01b11aa1bd465c4ad83e9248c93bc5087505c525cd7fb"
+    },
+    {
+      "path": "docs/reconstruct_regional.md",
+      "sha256": "ab598858788aeeb07a0509004021e06bb30ccfed5544e8cca3768be84abb50c5"
+    },
+    {
+      "path": "docs/separate_fragmentomics.md",
+      "sha256": "9fea86073ccec00c1af2fb200a5e41278e2b6035c1514fd9c79b9b2c6bd1d674"
+    },
+    {
+      "path": "docs/separate_v0111_validation.md",
+      "sha256": "0d13a537c12bc9a90ebb05bc4c4de14ea38deb5fb2d809aa6aee82ba8f017f1a"
+    },
+    {
+      "path": "docs/TE_reconstruction.md",
+      "sha256": "08d4e3ec87dd54cac81b3f040d7eb8a5ceb65f1f63e359b27ea8e9a1a0ce351e"
+    },
+    {
+      "path": "examples/cut_training_manifest.example.tsv",
+      "sha256": "d9b1a47bfc1171ee05c01f5b2676ea2beff0061eb5b0c6ca76460a60324ce938"
+    },
+    {
+      "path": "examples/joint_reference_manifest.example.tsv",
+      "sha256": "fafe580d5450852ffb6b07373c557f68be7300379ef22e7a58414faf0d28713b"
+    },
+    {
+      "path": "examples/reference_manifest.example.tsv",
+      "sha256": "67524a380bf15a973c143384aef24a10e1531d2c8a302d239acbf324a0816948"
+    },
+    {
+      "path": "examples/run_joint_pipeline.sh",
+      "sha256": "f70d715796513c58dece83b1f53543cd57b6b7326bf9f75adb78bcfb337c22a7"
+    },
+    {
+      "path": "examples/spikein_manifest.example.tsv",
+      "sha256": "53b02e2e3fc216a4298f24a74c492f7700f3f8950fe1726966abfb90dce17b1b"
+    },
+    {
+      "path": "pyproject.toml",
+      "sha256": "2f9e4c2724a4c55b108910a9a2a941854b0e1ad5950c9a149bc9c84b2a9e952e"
+    },
+    {
+      "path": "README.md",
+      "sha256": "0d285ba4c332b83e54f22efa0a959a40d8223c99867966a1d5c7b9282b9a4daa"
+    },
+    {
+      "path": "README_FIVE_STEP.md",
+      "sha256": "0d285ba4c332b83e54f22efa0a959a40d8223c99867966a1d5c7b9282b9a4daa"
+    },
+    {
+      "path": "README_JOINT.md",
+      "sha256": "0d285ba4c332b83e54f22efa0a959a40d8223c99867966a1d5c7b9282b9a4daa"
+    },
+    {
+      "path": "scripts/benchmark_execution.py",
+      "sha256": "4264c4440a1b6ed19bee49d6075aacc6656e92014b17a3472b4db50189623cbb"
+    },
+    {
+      "path": "scripts/benchmark_scheduler.py",
+      "sha256": "01cd0e702efb00bcc5a5c84cffc00f5f7982880d21f177d3893b666b503d72aa"
+    },
+    {
+      "path": "scripts/reconstruct_from_weighted_bed.py",
+      "sha256": "03205561c284500ab5df30161c4df0893f930c021421aefde64fe6b7499d4308"
+    },
+    {
+      "path": "scripts/secm_deconv_continuous.py",
+      "sha256": "2a112c687f2cd42771f8af54a3b3addba51a9bc2d8c65c436dffe79ec886432e"
+    },
+    {
+      "path": "scripts/secm_deconv_legacy.py",
+      "sha256": "10f70eb568eac83dda751693fbf63a7a1a8e3f9ee1857d45952ae5a4ff672458"
+    },
+    {
+      "path": "scripts/secm_deconv_v0113.py",
+      "sha256": "92a8172734d50c35d95a9374c81d1e4d2f6b48f3c62166ed99be6aad011cf9e1"
+    },
+    {
+      "path": "scripts/validate_continuous_cli.py",
+      "sha256": "aa9703ea203a6437117a57b299c5d2174a2ae99a89c8677edd1619a14121b0a1"
+    },
+    {
+      "path": "scripts/validate_joint_cli.py",
+      "sha256": "20741b8857426b167f4762190d1c02815180a84147f9b175b0ba1251a9db2f73"
+    },
+    {
+      "path": "scripts/validate_te_backport.py",
+      "sha256": "4b7e2bcc813accfbef2f76e35dc2c493ead3c0b6a856d94b58935d5cfe35a33f"
+    },
+    {
+      "path": "src/secm_deconv/__init__.py",
+      "sha256": "9aae2a6af04e9b909adc98f405d1d2e994d93364f6ed30ca84788e0766c79bb6"
+    },
+    {
+      "path": "src/secm_deconv/__main__.py",
+      "sha256": "6d8b7d7846a845059d7a3107143f11131f63c5511d669b44085b15ec5e3d2279"
+    },
+    {
+      "path": "src/secm_deconv/batch_model.py",
+      "sha256": "b815a63054b60ef0df835e5fc459149f7a3b024c99a4d365aca1465af56db968"
+    },
+    {
+      "path": "src/secm_deconv/checkpoints.py",
+      "sha256": "b46770cb8a861ee290acd68ae843786363694430705e64eee1032939839f53f1"
+    },
+    {
+      "path": "src/secm_deconv/cli.py",
+      "sha256": "3a677c3b2c6972f6284c4dc2b386e5da3fc001105533422ef0e66351a9171bd6"
+    },
+    {
+      "path": "src/secm_deconv/continuous_length.py",
+      "sha256": "1cc33e48e8d7b3837f0112c12174f5acbbc795eca3b2802f336f1b5195b0e53c"
+    },
+    {
+      "path": "src/secm_deconv/continuous_reuse.py",
+      "sha256": "622e07c4f104969ad4384a40418a534d0a8966ee1298720c6dc82cf1bea9ae12"
+    },
+    {
+      "path": "src/secm_deconv/cut_sequence.py",
+      "sha256": "303a10ae4d575e42bfd7e5b380ea27a31561af7dcbf68c9544ed3982feb171ba"
+    },
+    {
+      "path": "src/secm_deconv/fast_grid.py",
+      "sha256": "afdfc864e0f826e61d739835e3c398a08fbdd4af9ebb8c72480d27fbc1bf33ce"
+    },
+    {
+      "path": "src/secm_deconv/features.py",
+      "sha256": "448cdb1b1405c5ee297babf44167f00a136db0a7883a345b8bdbd663bf8dc115"
+    },
+    {
+      "path": "src/secm_deconv/inference.py",
+      "sha256": "81268654525db33b847e97480d3bb800b5c27e295f9e4474212308f18719a1bb"
+    },
+    {
+      "path": "src/secm_deconv/io.py",
+      "sha256": "94d3d7aa3a7d623e4b029db5f8247f742efe923784e413a6ee989bd6acbf472c"
+    },
+    {
+      "path": "src/secm_deconv/joint_pipeline.py",
+      "sha256": "83870d78e1564351117717cc0cd9e28485e36d52b9126a9f41c26984a6d77c6b"
+    },
+    {
+      "path": "src/secm_deconv/joint_scorer.py",
+      "sha256": "697712f1b06286e67a43cd2449ad367f9b66d6597ff4f35e0e483a898284380a"
+    },
+    {
+      "path": "src/secm_deconv/joint_workflow.py",
+      "sha256": "1a181a7380e75bbefa5b7426313f9acdc3e220beddb3fe60bacaa84b64ce5216"
+    },
+    {
+      "path": "src/secm_deconv/model.py",
+      "sha256": "0895cbfa773fff74873fc782ccdb4ed5a4ae3538f875aa39006cecf4ffde13e1"
+    },
+    {
+      "path": "src/secm_deconv/reconstruction.py",
+      "sha256": "504a3b4217ebc6f8b422b41de545d93d1fb5c5d76e9c4af79ec2653607c501f3"
+    },
+    {
+      "path": "src/secm_deconv/reference_decontamination.py",
+      "sha256": "509b30e1e84913a3f2a9b5802a59b3b60da7c7a54b204b7a289253ac08cf6268"
+    },
+    {
+      "path": "src/secm_deconv/reference_model.py",
+      "sha256": "0fc44458f55b0da5ff7f836ef2811d73173e96102a2a8d0cc24a223276f04a07"
+    },
+    {
+      "path": "src/secm_deconv/regional_reconstruction.py",
+      "sha256": "820ac84e98a12e11fea285f30052e42f677c4dda6a471963367890e18ced034b"
+    },
+    {
+      "path": "src/secm_deconv/report.py",
+      "sha256": "c29310169eb0e17dec73a625d00e82ef660af36f61fd67c2c62ddf7205f47e8a"
+    },
+    {
+      "path": "src/secm_deconv/sensitivity.py",
+      "sha256": "d70f4b6f679c3f73d669e2d842cb0f628e9a2e1e3f525476210737ffa10eb737"
+    },
+    {
+      "path": "src/secm_deconv/separation.py",
+      "sha256": "951041a62494740bdb689861393f3cce6a5e9a79b80b8839fa7e1a5f8cf81a29"
+    },
+    {
+      "path": "src/secm_deconv/shared_batch.py",
+      "sha256": "1de198003a4ce07ae67edd1bebf71a96db2200a05aa19230b32fb9abe5565013"
+    },
+    {
+      "path": "src/secm_deconv/te_reconstruction.py",
+      "sha256": "c9e9782ab8812bf50f68be7545524209733022e594ac5458d059f699e142ebaf"
+    },
+    {
+      "path": "src/secm_deconv/validation.py",
+      "sha256": "e99186497c47e1757fd842498cb726bf15e81c0d3631a320cc662e76efbd60d5"
+    },
+    {
+      "path": "src/secm_deconv/version.py",
+      "sha256": "8c5ebb2914dc655d6e71e01e5760c792b5ae6d621ae2b4ac4dcc4481a4f36a3f"
+    },
+    {
+      "path": "tests/reference_scripts/fsc_fsr_reference_20261031.py",
+      "sha256": "acd9092f27bc9edbc767055bef7e315e6ebd0e75529d25b578e1dfb68cbf80ce"
+    },
+    {
+      "path": "tests/reference_scripts/rmds_oracle_20261031.py",
+      "sha256": "17acb15a88ffc69fec49678482973c5f4ec1ce9084c9fbaaacdef72e9f02d852"
+    },
+    {
+      "path": "tests/test_batch_model.py",
+      "sha256": "2ca842c4c04706516cd15945d4b28e95411ab8035f6011828e74acff7516eca7"
+    },
+    {
+      "path": "tests/test_continuous_length.py",
+      "sha256": "eb362e3c5db3991a43592a2eb7be31d7a704459610bf73c06d59b75085410a45"
+    },
+    {
+      "path": "tests/test_cut_sequence.py",
+      "sha256": "3dc6f182fc712659f3dd7c015b8a950c97589c24f1ac54933a4216e9a36fa968"
+    },
+    {
+      "path": "tests/test_features.py",
+      "sha256": "eabac03bf1279f10ecf0baae0b9ff69ab0bf65fc22d6b4ecf7caf5306d256fe0"
+    },
+    {
+      "path": "tests/test_joint_pipeline.py",
+      "sha256": "2b293151814cf1db8d26c32deb373c2b987d736b13882e2b3cfae40d70271c81"
+    },
+    {
+      "path": "tests/test_joint_workflow.py",
+      "sha256": "d271d5b213c893634ee6f8f82ac3965e5dba2cc565b3c994558dd5474e29a9d8"
+    },
+    {
+      "path": "tests/test_legacy_backport.py",
+      "sha256": "76eddb81beb714ee438fea0d8449205026356fff77a9b0e62741468b3b7f0289"
+    },
+    {
+      "path": "tests/test_model.py",
+      "sha256": "c75cab424dfd73c0ca5e7cdadc7cb61c702a4aa7a97c5c9649a2ea7dbfa6e640"
+    },
+    {
+      "path": "tests/test_performance.py",
+      "sha256": "57b29d4c626d4350af1b61e26a9eee94fe36764b6db1a5eff966f273c297536d"
+    },
+    {
+      "path": "tests/test_performance_paths.py",
+      "sha256": "5a66dd8bdda63a99b0f836a43f45f4b52532ab008db083f150e76cb11bf3ca0d"
+    },
+    {
+      "path": "tests/test_pipeline.py",
+      "sha256": "571206c02570e43c6e496ae77da3d2a45657304914807ae8b81f26cab01c64b5"
+    },
+    {
+      "path": "tests/test_reconstruction.py",
+      "sha256": "79a2d830ede94fd5620cdafe3c95e73b8abb604285b1d831b5f4ed2c1358fafa"
+    },
+    {
+      "path": "tests/test_reference_decontamination.py",
+      "sha256": "57cabc1e535110d2202da335acffd91b01b03b2581c7b91c7335be94294cdf98"
+    },
+    {
+      "path": "tests/test_regional_reconstruction.py",
+      "sha256": "1c303e96b8e64ec8c55ce9d90f94f53403efaba055108203d9fa598ca28f4aa1"
+    },
+    {
+      "path": "tests/test_shared_batch.py",
+      "sha256": "a47232bc096dd3faada9d508be54013d68f7347a14e0c31f06241203a70c51ec"
+    },
+    {
+      "path": "tests/test_shared_integration.py",
+      "sha256": "5f795d8103dbc850c27b7cae1b419de18fbc3831e059718c7b388813eb6e29f5"
+    },
+    {
+      "path": "tests/test_te_reconstruction.py",
+      "sha256": "b2c7a66af89cd08d539fe70e9dd40aa7131305c52eff2a1465a9a5614c33934c"
+    },
+    {
+      "path": "tests/test_v0113_defaults.py",
+      "sha256": "c283165a3c725eb205c5073468bd37e71f84fea3d0131829f4d2eb091f0ef2b9"
+    },
+    {
+      "path": "validation_reports/execution_benchmark.json",
+      "sha256": "cdaf58c092d6f1680990edf06f55f5ed36f4d9e3bf1c1a09448cb35747ed09cb"
+    },
+    {
+      "path": "validation_reports/five_step_cli_commands.json",
+      "sha256": "626670e272465b2a07a87e8f00251b5e59e1907e78a12d692133d41f2bfc60d1"
+    },
+    {
+      "path": "validation_reports/five_step_cli_result.json",
+      "sha256": "b5222302fdd79b6d0d951f9105a35d65c05d889c99ea75e1aa2d757db2092ab8"
+    },
+    {
+      "path": "validation_reports/previous_release_compatibility.json",
+      "sha256": "ac1d3bed3361673ff28a6a2ba8ee7dc0ac61e7fc950aba2316a45594ae92dc68"
+    },
+    {
+      "path": "validation_reports/pytest.xml",
+      "sha256": "ad964acf8f81893a1cd9b436a7c28826439e9de4688c8bde5dff84f71a0feb92"
+    },
+    {
+      "path": "validation_reports/scheduler_benchmark.json",
+      "sha256": "669d621bb36c3d86ec5491cc7c1c63dd96781907333d0157de157c617423fac7"
+    }
+  ]
+}
