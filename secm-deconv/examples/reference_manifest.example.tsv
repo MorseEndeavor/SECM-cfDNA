@@ -1,0 +1,4 @@
+sample	bed	role	stage	patient	batch
+CC_ref	/path/CC_ref.bed	maternal_reference	CC	REF_CC_PATIENT	B1
+D3_ref	/path/D3_ref.bed	embryo_reference	D3	REF_D3_PATIENT	B1
+D5_ref	/path/D5_ref.bed	embryo_reference	D5	REF_D5_PATIENT	B1

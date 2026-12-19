@@ -1,0 +1,3 @@
+sample	bed	role	stage	patient	batch	base_id	spike_fraction	independent_library
+D3_base	/path/D3_base.bed	mixed	D3	TARGET_PATIENT	B1	D3_base	0	false
+D3_spike20	/path/D3_spike20.bed	mixed	D3	TARGET_PATIENT	B1	D3_spike20	0	false

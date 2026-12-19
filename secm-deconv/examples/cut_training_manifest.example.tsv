@@ -1,0 +1,4 @@
+sample	bed	role	stage	patient	batch
+CC_train	/path/CC_train.bed	maternal_reference	CC	TRAIN_CC_PATIENT	B1
+D3_train	/path/D3_train.bed	embryo_reference	D3	TRAIN_D3_PATIENT	B1
+D5_train	/path/D5_train.bed	embryo_reference	D5	TRAIN_D5_PATIENT	B1
